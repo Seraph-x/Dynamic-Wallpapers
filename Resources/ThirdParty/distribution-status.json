@@ -119,8 +119,8 @@
     },
     {
       "path": "FFmpeg/BUILD-RECORD.json",
-      "sha256": "430cc8e0683b08edd73e27e8b96b98b13d8044e47f2ed8b6fddce7a3e589ef9b",
-      "size": 3459
+      "sha256": "c12122ad5ee4ff3740408202eae791ed81ac2242ac71ea5643c09d58a86680fd",
+      "size": 3458
     },
     {
       "path": "FFmpeg/COPYING.GPLv2",
@@ -154,7 +154,7 @@
     },
     {
       "path": "FFmpeg/acceptance/software-transcode.json",
-      "sha256": "0c1c72a77547f8d5361906f104b1c6c4f50f47d51e7f5d848b404b274182e2db",
+      "sha256": "09540c3eb2dbc290df5ee94572185125b861e8e0b4cb7ca11e66aac5e32f6ba9",
       "size": 6679
     },
     {
@@ -209,8 +209,8 @@
     },
     {
       "path": "MPV/BUILD-RECORD.json",
-      "sha256": "c90fe688705ff4b24f010ff644c70cbf1e583231e252904b9d7fea587b2c7f43",
-      "size": 10513
+      "sha256": "9fe834610fc961e92294273776f55fac803378fdd93f5fd43ebce43585a60c1f",
+      "size": 10512
     },
     {
       "path": "MPV/CODEC-AUDIT.json",
@@ -249,8 +249,8 @@
     },
     {
       "path": "MPV/acceptance/acceptance.json",
-      "sha256": "5123ebb24b5a042b20e6de366eb2dd97911f60303ca1acb41a458ed3d0d625ee",
-      "size": 16721
+      "sha256": "95ba0187ca6e8a29cdbbb5976ec2304393ec0047413f667dce5f603e849efbfe",
+      "size": 16722
     },
     {
       "path": "MPV/acceptance/av1-opus.mkv-first.rgba",
@@ -264,7 +264,7 @@
     },
     {
       "path": "MPV/acceptance/av1-opus.mkv.json",
-      "sha256": "4cee237a0408eefd0f3348e3c7af69bf5d295c64c8cb79223ffb9923814ab96a",
+      "sha256": "b5d5afb35c433497d8e5d18ec79a3a436bf6421eb949a5a7279a8a2b429481c2",
       "size": 1820
     },
     {
@@ -279,8 +279,8 @@
     },
     {
       "path": "MPV/acceptance/av1-opus.webm.json",
-      "sha256": "9d5c2f162067a450362c8f2e53883b21cf8196a59ef71e62141be95d43e6e8f8",
-      "size": 1823
+      "sha256": "1aefe20538b12645b1734a284a343ea3e5a089bff55a3c27cddc570681fd79ea",
+      "size": 1822
     },
     {
       "path": "MPV/acceptance/fixtures/av1-opus.mkv",
@@ -324,13 +324,13 @@
     },
     {
       "path": "MPV/acceptance/h264-aac.mkv-last.rgba",
-      "sha256": "e89372c35c7e9c1f159160741019af1f1d140bf51b149e1f921f0769ae7e30e3",
+      "sha256": "d15010feead0412e877ba4f64d33de58560c4b6792602010a423115a12fcc256",
       "size": 9216
     },
     {
       "path": "MPV/acceptance/h264-aac.mkv.json",
-      "sha256": "de480af3e60858c5d5df41d034f2efbd5b02aa8bfc527fb33d62399c09839d72",
-      "size": 1929
+      "sha256": "a4b71a29d788a84c7749b35cfafc36d2f246a670bedbbd18cf44836bcfb00860",
+      "size": 1930
     },
     {
       "path": "MPV/acceptance/mpeg4-mp3.avi-first.rgba",
@@ -344,7 +344,7 @@
     },
     {
       "path": "MPV/acceptance/mpeg4-mp3.avi.json",
-      "sha256": "ef4f4533aa9fe8a4f8c61859782456a030dc2b99f3a733cb89a37d09c4a4ebbf",
+      "sha256": "b5d810cd8efb1a544eccbf36f151e15f49519a1b8fad098ee7b0df26a81a6009",
       "size": 1843
     },
     {
@@ -359,7 +359,7 @@
     },
     {
       "path": "MPV/acceptance/vp9-opus.webm.json",
-      "sha256": "15ac7efb19ada6dd91abd2085a5ac69c32ecf842068956227532e41b91fcd72e",
+      "sha256": "f8bf8f843a616819530b2e0e57dcbd7e9929912b5959e7109cf3ce4190b18001",
       "size": 1849
     },
     {
@@ -369,13 +369,13 @@
     },
     {
       "path": "MPV/acceptance/zmbv-mp3.avi-last.rgba",
-      "sha256": "5a37dc309f59e0f7d5f9d5891c76bb58adba51b03b2accb65a38855a176ff8a3",
+      "sha256": "61e452a5745a7a8084fa37dcfc02cb8c6875fa628ecd483723e30f5e4112ec79",
       "size": 9216
     },
     {
       "path": "MPV/acceptance/zmbv-mp3.avi.json",
-      "sha256": "a2926e8b9be777546e027504c7e1372a31b858d116a8f85197a47ff97749ff5a",
-      "size": 1849
+      "sha256": "69b8e8e19177a543d0d1dc4376f5b97726607f391d9bcd385e2cac16f761ac38",
+      "size": 1848
     },
     {
       "path": "MPV/historical/iina-1.4.0-binary-manifest.json",
@@ -714,7 +714,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "983f8cd2834173cd99328beafe127bd42cb247cee0d0137d761c73721d6626b4",
+      "sha256": "432ea4bbce9817ccb0237a66474e92f33b16717aed0d5e0b5d074df7267ae566",
       "size": 2729
     },
     {

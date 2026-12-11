@@ -15,12 +15,13 @@ final class DesktopPreviewFixture {
     var commits: [(UUID, UUID)] = []
     var errors: [String] = []
 
-    init(systemWallpaperSource: DesktopWallpaperSource? = nil, screenIDs: [String] = ["A", "B"]) throws {
+    init(systemWallpaperSource: DesktopWallpaperSource? = nil, screenIDs: [String] = ["A", "B"],
+         screenProvider: (() -> [String: NSScreen])? = nil) throws {
         _ = NSApplication.shared
         screen = try XCTUnwrap(NSScreen.main)
         let screen = screen
         let screens = Dictionary(uniqueKeysWithValues: screenIDs.map { ($0, screen) })
-        coordinator = DesktopCoordinator(surfaceFactory: factory, screenProvider: { screens },
+        coordinator = DesktopCoordinator(surfaceFactory: factory, screenProvider: screenProvider ?? { screens },
                                          systemWallpaperSource: systemWallpaperSource)
         var library = Library.empty
         library.media = [original, candidate]

@@ -9,7 +9,7 @@
     "controlQueueLabel" : "local.dynamicwallpaper.mpv.control",
     "firstDecodedFrameFlags" : 1,
     "renderQueueLabel" : "local.dynamicwallpaper.mpv.render",
-    "coalescedFrameCount" : 0,
+    "coalescedFrameCount" : 1,
     "width" : 160,
     "duration" : 2.083333333333333,
     "renderWidth" : 64,
@@ -18,7 +18,7 @@
     "renderHeight" : 36
   },
   "audioOutput" : "coreaudio",
-  "frameCount" : 26,
+  "frameCount" : 27,
   "firstFrameMetadata" : {
     "height" : 90,
     "controlQueueLabel" : "local.dynamicwallpaper.mpv.control",
@@ -40,7 +40,7 @@
   "firstRGBAFile" : "mpeg4-mp3.avi-first.rgba",
   "videoCodec" : "mpeg4",
   "hardwareDecoder" : "no",
-  "maximumAudioPTS" : 1.7816490013333346,
+  "maximumAudioPTS" : 1.7912285010000013,
   "distinctPixelHashes" : 24,
   "loops" : 1,
   "settingsReadbacks" : {

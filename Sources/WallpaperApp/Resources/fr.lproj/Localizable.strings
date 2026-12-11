@@ -458,6 +458,8 @@
 "目标显示器已断开，无法同步系统底图。" = "L’écran cible est déconnecté. Impossible de synchroniser son fond système.";
 "正式壁纸尚未完成显示，无法同步系统底图。" = "L’affichage du fond d’écran appliqué n’est pas terminé. La synchronisation ne peut pas encore démarrer.";
 "系统底图显示器尺寸无效。" = "Les dimensions de l’écran pour la synchronisation du fond système sont invalides.";
+"壁纸窗口尚未覆盖目标显示器，请返回该桌面后重试同步。" = "La fenêtre du fond d’écran ne couvre pas son écran. Revenez sur ce bureau et relancez la synchronisation.";
+"macOS 无法截取壁纸窗口，请返回目标显示器的桌面后重试同步。" = "macOS n’a pas pu capturer la fenêtre du fond d’écran. Revenez sur le bureau de cet écran et relancez la synchronisation.";
 "应用正在退出，无法修改系统底图同步。" = "L’app est en cours de fermeture. La synchronisation du fond système ne peut pas être modifiée.";
 "素材库无法读取，无法保存系统底图同步设置。" = "La bibliothèque est illisible. Les réglages de synchronisation du fond système ne peuvent pas être enregistrés.";
 

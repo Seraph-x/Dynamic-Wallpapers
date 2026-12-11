@@ -9,17 +9,11 @@ struct DesktopPreviewTarget: Hashable {
 /// A silent desktop copy. The inspector remains the only preview audio source.
 @MainActor
 final class DesktopPreviewSession {
-    private struct Geometry: Equatable {
-        let frame: CGRect
-        let scale: CGFloat
-        init(_ screen: NSScreen) { frame = screen.frame; scale = screen.backingScaleFactor }
-    }
-
     let id: UUID
     let displayIDs: Set<String>
     private let item: MediaItem
     private let target: DesktopPreviewTarget
-    private let geometry: [String: Geometry]
+    private let geometry: [String: DesktopDisplayGeometry]
     private let windows: [String: DesktopWindow]
     private let beforeStart: (Set<String>) async throws -> Void
     private let releaseSources: (Set<String>) -> Task<Void, Error>?
@@ -37,7 +31,7 @@ final class DesktopPreviewSession {
          onChange: @escaping () -> Void, onError: @escaping (Error) -> Void, onRelease: @escaping () -> Void) {
         self.id = id; self.item = item; self.target = target
         displayIDs = Set(screens.keys)
-        geometry = screens.mapValues(Geometry.init)
+        geometry = screens.mapValues(DesktopDisplayGeometry.init)
         windows = screens.mapValues { DesktopWindow(screen: $0, surfaceFactory: surfaceFactory, role: .preview) }
         self.beforeStart = beforeStart; self.onChange = onChange
         self.releaseSources = releaseSources
@@ -112,7 +106,7 @@ final class DesktopPreviewSession {
     func refreshScreens(_ screens: [String: NSScreen]) {
         guard closeTask == nil else { return }
         let selected = target.displayID.map { id in screens.filter { $0.key == id } } ?? screens
-        guard selected.mapValues(Geometry.init) != geometry else { return }
+        guard selected.mapValues(DesktopDisplayGeometry.init) != geometry else { return }
         fail(WallpaperError("显示器配置已变化，预览已停止，请重新播放预览。"))
     }
 

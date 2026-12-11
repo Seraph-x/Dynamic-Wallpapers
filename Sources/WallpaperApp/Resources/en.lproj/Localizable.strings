@@ -458,6 +458,8 @@
 "目标显示器已断开，无法同步系统底图。" = "The target display is disconnected. Cannot sync its system wallpaper.";
 "正式壁纸尚未完成显示，无法同步系统底图。" = "The applied wallpaper has not finished displaying. Cannot sync the system wallpaper yet.";
 "系统底图显示器尺寸无效。" = "The display dimensions for system wallpaper sync are invalid.";
+"壁纸窗口尚未覆盖目标显示器，请返回该桌面后重试同步。" = "The wallpaper window does not cover its display. Return to that desktop and retry the sync.";
+"macOS 无法截取壁纸窗口，请返回目标显示器的桌面后重试同步。" = "macOS could not capture the wallpaper window. Return to that display’s desktop and retry the sync.";
 "应用正在退出，无法修改系统底图同步。" = "The app is quitting. System wallpaper sync cannot be changed.";
 "素材库无法读取，无法保存系统底图同步设置。" = "The library cannot be read. System wallpaper sync settings cannot be saved.";
 
