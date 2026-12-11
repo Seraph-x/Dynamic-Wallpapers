@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "ffmpeg_sha256": "a9252a7ebac1fd4491e5ac90765f40d61a95af723e56649e849fbb9487934a3a",
-  "ffprobe_sha256": "81c49a9164cba71cd787bd469c66c80423e3143eb8e1f4885d3581c704e96120",
+  "ffmpeg_sha256": "74157df860982add726f4da36b7d88c4d45baf5b28e5731f97246f22eb9b0365",
+  "ffprobe_sha256": "1da83d5e8cb4d771c98912da1283b7cae643bc7d1ed78884f917d09eac3efbeb",
   "cases": [
     {
       "fixture": "av1-opus.mkv",
@@ -22,7 +22,7 @@
         "pcm_sha256": "e9fb1dfd250379e0387b0e1df5344a12dd1eb35c61060d5e8959c1593ba18522",
         "software_av1_decoder_observed": false
       },
-      "converted_sha256": "b1f7641764b6e198d626f8b76dd8f067e6ba4e6d4772f755d797f4ada1d05926"
+      "converted_sha256": "de0181e56857ad47ab1144ee63646e06649203de29938a2889a91005e97d54fa"
     },
     {
       "fixture": "av1-opus.webm",
@@ -43,7 +43,7 @@
         "pcm_sha256": "e9fb1dfd250379e0387b0e1df5344a12dd1eb35c61060d5e8959c1593ba18522",
         "software_av1_decoder_observed": false
       },
-      "converted_sha256": "68f959f41a76dd0adcb3dd34e8c7b57c6b262d67881a0d412472713244b2f7ed"
+      "converted_sha256": "00cd9d830d1de6985616236b2656b2d1d7847e9945b432d4536e31f915f20e60"
     },
     {
       "fixture": "h264-aac.mkv",
@@ -64,7 +64,7 @@
         "pcm_sha256": "66048075a83e8481271edc61dd577ec17793027a0b79fed54e2cac085cf92f20",
         "software_av1_decoder_observed": false
       },
-      "converted_sha256": "f68c24781e9bd460b2e857d8bde97c5956029c2fe03fe549ae5eaf5a5d3f7056"
+      "converted_sha256": "c4b0bcabb24eb369d75da00803867a6fef2a43d584c74649e9f1a68fdd66dde2"
     },
     {
       "fixture": "vp9-opus.webm",
@@ -85,7 +85,7 @@
         "pcm_sha256": "e9fb1dfd250379e0387b0e1df5344a12dd1eb35c61060d5e8959c1593ba18522",
         "software_av1_decoder_observed": false
       },
-      "converted_sha256": "6ab13c3c4a23a760c8537ab403f3c5c06bbf6d8b3de0a91aabcc4ba92eafad9b"
+      "converted_sha256": "2055f6f96ff6b7caf235678b1491e889e20ce1a2aa919edaff3105a464ceb88d"
     },
     {
       "fixture": "mpeg4-mp3.avi",
@@ -106,7 +106,7 @@
         "pcm_sha256": "fb9cf2d6857c55f20c2faa0a64ec702407fba22600b15a48cee11f993371a1b8",
         "software_av1_decoder_observed": false
       },
-      "converted_sha256": "f5175eb8ac4b72ea212f28e0729a50556015239f0586116c1ef87a0dead5333b"
+      "converted_sha256": "19db0cef062554588853beeb7b5eabf7abc955dfa7c20f9bfd897bd09a1e9630"
     },
     {
       "fixture": "zmbv-mp3.avi",
@@ -127,7 +127,7 @@
         "pcm_sha256": "fb9cf2d6857c55f20c2faa0a64ec702407fba22600b15a48cee11f993371a1b8",
         "software_av1_decoder_observed": false
       },
-      "converted_sha256": "1244a62347c9057486a371a3c7e34d22b4ea75b1b162d13b426dbe451ce9d9da"
+      "converted_sha256": "51faeff2642eccc1f6385aefbd96c3ca3d8f9ad87a9173c93ac0544f88372776"
     }
   ],
   "runner_source_sha256": "501d2b05c8fcc9e5b37617111b19ede366d4ee2116bace5abdfc25d1b0034fbd"

@@ -2,6 +2,19 @@ import WallpaperNative
 import AppKit
 import WallpaperCore
 
+struct DesktopDisplayGeometry: Equatable {
+    let frame: CGRect
+    let scale: CGFloat
+
+    var pixelSize: CGSize {
+        CGSize(width: (frame.width * scale).rounded(), height: (frame.height * scale).rounded())
+    }
+}
+
+extension DesktopDisplayGeometry {
+    @MainActor init(_ screen: NSScreen) { self.init(frame: screen.frame, scale: screen.backingScaleFactor) }
+}
+
 @MainActor
 final class DesktopWindow: NSWindow, PlaybackEndpoint {
     enum Role { case wallpaper, preview }
@@ -54,7 +67,7 @@ final class DesktopWindow: NSWindow, PlaybackEndpoint {
         return current.id
     }
     private var closed = false
-    private var displayScale: CGFloat
+    private(set) var displayGeometry: DesktopDisplayGeometry
     private var globallyMuted = true
     private var interactionGeneration = UUID()
     private var isPlaybackPaused = false
@@ -105,13 +118,13 @@ final class DesktopWindow: NSWindow, PlaybackEndpoint {
 
     init(screen: NSScreen, surfaceFactory: any SurfaceMaking = SurfaceFactory(), role: Role = .wallpaper) {
         self.surfaceFactory = surfaceFactory
-        displayScale = screen.backingScaleFactor
+        displayGeometry = DesktopDisplayGeometry(screen)
         super.init(contentRect: screen.frame, styleMask: .borderless, backing: .buffered, defer: false)
         isReleasedWhenClosed = false
         canHide = false
         // Both layers remain below Finder's desktop icons and never become key windows.
         level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)) + (role == .preview ? 2 : 1))
-        collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
+        collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenNone, .fullScreenDisallowsTiling]
         ignoresMouseEvents = true; hasShadow = false; isOpaque = false
         backgroundColor = .clear; animationBehavior = .none
         contentView = NSView(frame: CGRect(origin: .zero, size: screen.frame.size))
@@ -122,12 +135,24 @@ final class DesktopWindow: NSWindow, PlaybackEndpoint {
 
     @discardableResult
     func updateGeometry(frame: CGRect, scale: CGFloat) -> Bool {
-        guard self.frame != frame || displayScale != scale else { return false }
-        displayScale = scale
+        let geometry = DesktopDisplayGeometry(frame: frame, scale: scale)
+        guard displayGeometry != geometry || self.frame != frame else { return false }
+        displayGeometry = geometry
         setFrame(frame, display: true)
         contentView?.layoutSubtreeIfNeeded()
         invalidateDesktopClicks()
         return true
+    }
+
+    func restoreDisplayGeometry() {
+        updateGeometry(frame: displayGeometry.frame, scale: displayGeometry.scale)
+    }
+
+    func validateSystemWallpaperFrame() throws {
+        guard frame == displayGeometry.frame, backingScaleFactor == displayGeometry.scale else {
+            throw WallpaperError("壁纸窗口尚未覆盖目标显示器，请返回该桌面后重试同步。",
+                diagnostic: "Display \(displayGeometry.frame) @\(displayGeometry.scale)x, window \(frame) @\(backingScaleFactor)x")
+        }
     }
 
     func prepare(item: MediaItem, fit: ContentFit, entry: PlaylistEntry) async throws {
@@ -140,7 +165,8 @@ final class DesktopWindow: NSWindow, PlaybackEndpoint {
         try Task.checkCancellation()
         guard generation == preparationGeneration, !closed else { throw CancellationError() }
         if let releaseFailure { throw releaseFailure }
-        let surface = try surfaceFactory.makeSurface(item: item, size: contentView.bounds.size, fit: fit)
+        restoreDisplayGeometry()
+        let surface = try surfaceFactory.makeSurface(item: item, size: displayGeometry.frame.size, fit: fit)
         let instance = Instance(surface: surface, entryID: entry.id, mediaID: item.id)
         surface.setAudio(entry.audio)
         surface.setGlobalMute(globallyMuted)
@@ -153,7 +179,7 @@ final class DesktopWindow: NSWindow, PlaybackEndpoint {
         contentView.addSubview(surface.view)
         orderBack(nil)
         do {
-            try await surface.prepare(item: item, scale: displayScale, fit: fit)
+            try await surface.prepare(item: item, scale: displayGeometry.scale, fit: fit)
             try Task.checkCancellation()
             guard pending?.id == instance.id, generation == preparationGeneration, !closed else {
                 throw CancellationError()

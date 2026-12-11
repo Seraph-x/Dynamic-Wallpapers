@@ -96,12 +96,13 @@ final class ManagedMediaPresentationTests: XCTestCase {
         try await wait { !transcode.isProbing }
         try await fixture.show(readyText: "视频转码")
         try await wait { fixture.contains("视频转码") }
-        XCTAssertEqual(item.origin?.url.path, source.path)
+        let expectedSource = source.standardizedFileURL
+        XCTAssertEqual(item.origin?.url.path, expectedSource.path)
         let visibleText = fixture.elements.filter { $0.accessibilityRole?() == .staticText }
             .map { element in
                 String(describing: (element as? NSObject)?.perform(NSSelectorFromString("accessibilityValue"))?.takeUnretainedValue())
             }.joined(separator: "\n")
-        XCTAssertTrue(fixture.contains(source.deletingLastPathComponent().path),
+        XCTAssertTrue(fixture.contains(expectedSource.deletingLastPathComponent().path),
                       "The default output folder must not be the disposable managed directory. Visible text:\n\(visibleText)")
         XCTAssertTrue(transcode.enqueue(directory: fixture.output, name: "result.mp4",
                                         managedMediaDirectory: fixture.model.managedImport.files.directory))

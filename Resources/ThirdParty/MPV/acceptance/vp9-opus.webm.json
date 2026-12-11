@@ -14,11 +14,11 @@
     "duration" : 2.008,
     "renderWidth" : 64,
     "hardwareDecoder" : "videotoolbox-copy",
-    "pixelBufferAllocations" : 5,
+    "pixelBufferAllocations" : 7,
     "renderHeight" : 36
   },
   "audioOutput" : "coreaudio",
-  "frameCount" : 25,
+  "frameCount" : 27,
   "firstFrameMetadata" : {
     "height" : 90,
     "controlQueueLabel" : "local.dynamicwallpaper.mpv.control",
@@ -40,8 +40,8 @@
   "firstRGBAFile" : "vp9-opus.webm-first.rgba",
   "videoCodec" : "vp9",
   "hardwareDecoder" : "videotoolbox-copy",
-  "maximumAudioPTS" : 1.6719041676666679,
-  "distinctPixelHashes" : 23,
+  "maximumAudioPTS" : 1.7075947086666678,
+  "distinctPixelHashes" : 24,
   "loops" : 1,
   "settingsReadbacks" : {
     "pauseAndResumeVerified" : true,

@@ -167,7 +167,7 @@ final class WallpaperImportTests: XCTestCase {
         try await waitForImport(fixture.model)
         let saved = fixture.model.library
         let item = try XCTUnwrap(saved.media.last)
-        XCTAssertEqual(item.origin?.url, source)
+        XCTAssertEqual(item.origin?.url, source.standardizedFileURL)
         fixture.model.importURLs([source, item.url])
         try await waitForImport(fixture.model)
         XCTAssertEqual(fixture.model.library, saved)

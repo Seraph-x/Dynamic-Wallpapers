@@ -44,6 +44,7 @@ final class DesktopCoordinator {
     private var retiringWindows: [String: DesktopWindow] = [:]
     private var sessions: [UUID: PlaybackSession] = [:]
     private var configurations: [UUID: Configuration] = [:]
+    private var displaysNeedingRecommit: Set<String> = []
     private var reconcileTask: Task<Void, Never>?
     private var retirementTasks: [String: Task<Void, Error>] = [:]
     private var latestLibrary: Library?
@@ -210,7 +211,8 @@ final class DesktopCoordinator {
         previews.refreshScreens(screens)
         let activeBindings = library.displays.filter { screens[$0.id] != nil }
         let activeIDs = Set(activeBindings.map(\.id))
-        systemWallpaperSource.updateActiveDisplays(activeIDs)
+        let geometry = screens.filter { activeIDs.contains($0.key) }.mapValues(DesktopDisplayGeometry.init)
+        displaysNeedingRecommit.formUnion(systemWallpaperSource.updateActiveDisplays(geometry))
         retireUnboundGroups(activeDisplayIDs: activeIDs)
         reconcileTask?.cancel()
         if sessions.values.contains(where: \.isTransitioning) {
@@ -226,7 +228,9 @@ final class DesktopCoordinator {
             }
             return
         }
-        var resized = Set<String>()
+        // A display may return to its original geometry while another group is still transitioning.
+        var resized = displaysNeedingRecommit
+        displaysNeedingRecommit.removeAll()
         for (id, window) in windows {
             if let screen = screens[id], window.updateGeometry(frame: screen.frame, scale: screen.backingScaleFactor) { resized.insert(id) }
         }

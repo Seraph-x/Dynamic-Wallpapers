@@ -1,10 +1,10 @@
 {
   "environment": {
     "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-    "cmake": "cmake version 4.4.5",
+    "cmake": "cmake version 4.5.1",
     "make": "GNU Make 3.81",
-    "pkg-config": "3.0.10",
-    "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "pkg-config": "3.0.11",
+    "python": "3.15.3 (main, Dec  8 2026, 12:07:03) [Clang 21.0.0 (clang-2100.4.1.1)]",
     "sdk": "27.2",
     "source_build_tools": {
       "jinja": "git b08cd4bc64bb980df86ed2876978ae5735572280",
@@ -45,7 +45,7 @@
       ],
       "minimum_macos": "14.0",
       "sdk": "27.2",
-      "sha256": "ffcd27785612f552c6fbfc4c931e40193f51becb7a29e98e3cf52457829fc02c"
+      "sha256": "13a598bb145cd35c31f9f4a28c382a851d53a825b054fa152127b9a4eacdcd7e"
     },
     "libavcodec.61.dylib": {
       "architecture": [
@@ -67,7 +67,7 @@
       ],
       "minimum_macos": "14.0",
       "sdk": "27.2",
-      "sha256": "cac0d1dc2ff134b46479e1568f86f5545c58400a75c8a338790f728b06481867"
+      "sha256": "a7badc55b6e0a5c95e39fd423b968b10cd1cde39f76f4d8b4404c6c616f2ded6"
     },
     "libavfilter.10.dylib": {
       "architecture": [
@@ -93,7 +93,7 @@
       ],
       "minimum_macos": "14.0",
       "sdk": "27.2",
-      "sha256": "3ba33620edcf5d7b2cfd9e59d5768b81aa525abccf2e7ae6a744d542d7b8404f"
+      "sha256": "f52d4f9e336d43712b72db66812d0d5a2c48ee9c4fc7524028f9a29e944b43d3"
     },
     "libavformat.61.dylib": {
       "architecture": [
@@ -117,7 +117,7 @@
       ],
       "minimum_macos": "14.0",
       "sdk": "27.2",
-      "sha256": "2e08b24dee3bc254004ad6c75eefecec55d9056bf4127be661981f54b2db6659"
+      "sha256": "26794c175ddd41c7a0e3aa2f77ededed7e073ea7a873acc8c7b0ab3d25b7e4ea"
     },
     "libavutil.59.dylib": {
       "architecture": [
@@ -133,7 +133,7 @@
       ],
       "minimum_macos": "14.0",
       "sdk": "27.2",
-      "sha256": "55f321af5eb8c231c0734df721a8f37a67e0d4700429eda6827ccc99cdd82dec"
+      "sha256": "3b325b4da1046780b500bcd77873f39e60fdb1458435b204b59c4ea663f725fc"
     },
     "libdav1d.7.dylib": {
       "architecture": [
@@ -178,7 +178,7 @@
       ],
       "minimum_macos": "14.0",
       "sdk": "27.2",
-      "sha256": "85080c171dd3c844a1fd55e34c82c0511ef92a1936d7eebe349df16d71ee0f21"
+      "sha256": "80b65c8a2d421c1ddd2548b6d38e2ee9b4954b0aa6a9fe657828025b75a87a02"
     },
     "liblzma.5.dylib": {
       "architecture": [
@@ -214,7 +214,7 @@
       ],
       "minimum_macos": "14.0",
       "sdk": "27.2",
-      "sha256": "521bb0f0a69dfe46389fe16ee19a6afe1fddf4dabb3c7774551472241adfd145"
+      "sha256": "d2a1e077204ba7be62355eb379deed993836e2f5d5e06ae1e572c03083f093a0"
     },
     "libplacebo.338.dylib": {
       "architecture": [
@@ -243,7 +243,7 @@
       ],
       "minimum_macos": "14.0",
       "sdk": "27.2",
-      "sha256": "eb1959245a246a133cfaf29e5a5ea3f9de4133af3fcaa4ef507bebfadd995ff4"
+      "sha256": "cbfc4e2d1752217ea5784bbd7e88089ed29e3931d523469b9101b62c74026c4a"
     },
     "libswscale.8.dylib": {
       "architecture": [
@@ -260,7 +260,7 @@
       ],
       "minimum_macos": "14.0",
       "sdk": "27.2",
-      "sha256": "2ba35603f54a738de46eae5491b01f99d5f0a652d156b60fcf6e7b57ea037238"
+      "sha256": "f84ed4ef42dcfcd573f4c684df0a82998547f5ba541e9b9556c3f6cad603a56d"
     }
   },
   "schema_version": 1

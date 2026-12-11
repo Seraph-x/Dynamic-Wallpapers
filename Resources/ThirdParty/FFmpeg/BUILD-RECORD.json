@@ -6,8 +6,8 @@
   "sdk_version": "27.2",
   "toolchain_version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
   "tools": {
-    "ffmpeg": "a9252a7ebac1fd4491e5ac90765f40d61a95af723e56649e849fbb9487934a3a",
-    "ffprobe": "81c49a9164cba71cd787bd469c66c80423e3143eb8e1f4885d3581c704e96120"
+    "ffmpeg": "74157df860982add726f4da36b7d88c4d45baf5b28e5731f97246f22eb9b0365",
+    "ffprobe": "1da83d5e8cb4d771c98912da1283b7cae643bc7d1ed78884f917d09eac3efbeb"
   },
   "build_inputs": {
     "Resources/ThirdParty/MPV/sources/dav1d-1.5.3.tar.bz2": "e099f53253f6c247580c554d53a13f1040638f2066edc3c740e4c2f15174ce22",
@@ -24,10 +24,10 @@
     "scripts/swift_sdk.py": "5af3ad440fe01a7f6fd123881b589f0f471e61d446c2caabee360c583110a0db"
   },
   "build_tools": {
-    "cmake": "cmake version 4.4.5",
+    "cmake": "cmake version 4.5.1",
     "make": "GNU Make 3.81",
-    "pkg-config": "3.0.10",
-    "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]"
+    "pkg-config": "3.0.11",
+    "python": "3.15.3 (main, Dec  8 2026, 12:07:03) [Clang 21.0.0 (clang-2100.4.1.1)]"
   },
   "license": "LGPL-2.1-or-later",
   "measured_config_flags": {
@@ -60,8 +60,8 @@
     "--enable-zlib",
     "--enable-bzlib"
   ],
-  "config_h_sha256": "e7d0bd183e1eb5d07d404d30549213f246d87bdd5e6fe27679646e36750c5d9f",
+  "config_h_sha256": "1f2790e1c6f29850ac4eddeaac240c5bc60752e41aad3662b71df56eaa41f1f9",
   "license_output_sha256": "a0abd25510978f275a835fce3f90affce1d580efdc7b37edc17b7a57b2e9e9fd",
-  "configuration_output_sha256": "355948369ab81eeea174b0aafa5b6691affae3f7214cfbf3e0ac1665f966573e",
+  "configuration_output_sha256": "2de8fa6649f5a2baebf4dda1f16a1c3ff296f6b19a7bd471795c523b44014111",
   "normalization": "Only occurrences of actual build-prefix and SDK path values use named tokens; raw output hashes and all other actual options are retained."
 }
